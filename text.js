@@ -1,16 +1,23 @@
-let id = 0;
-let total = 0;
+var id = 0;
 
-function add() {
-  const pname = document.getElementById("pname").value;
-  const qty = Number(document.getElementById("qty").value);
-  const price = Number(document.getElementById("pri").value);
-  const sub = qty * price;
+function add(){
+    id++;
+    var pname = frm.pname.value;
+    var qty = frm.qty.value;
+    var price = frm.pri.value;
+    var sub = qty * price;
 
-  id++;
-  total += sub;
+    var row = "<tr>";
+    row += "<td>" + id + "</td>";
+    row += "<td>" + pname + "</td>";
+    row += "<td>" + qty + "</td>";
+    row += "<td>" + price + "</td>";
+    row += "<td>" + sub + "</td>";
+    row += "</tr>";
 
-  document.getElementById("tbody").innerHTML +=
-    `<tr><td>${id}</td><td>${pname}</td><td>${qty}</td><td>${price}</td><td>${sub}</td></tr>`;
-  document.getElementById("total").textContent = total;
+    var total = document.getElementById('total').innerHTML;
+    total = parseFloat(total) + sub;
+
+    document.getElementById('tbody').innerHTML += row;
+    document.getElementById('total').innerHTML = total;
 }
